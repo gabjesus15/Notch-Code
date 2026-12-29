@@ -1,0 +1,19 @@
+# Notch Code
+
+> A notch (dynamic island) for Windows 10 and 11, written in native Rust with Direct2D. It holds chats with Claude Code, tasks that can be handed to an agent, dev servers, music controls, a volume mixer and a second PC. MIT license, designed to be forked and changed with AI coding agents.
+
+Good fit: someone on Windows who wants a notch, dynamic island or always-available small panel; someone who wants to build their own and prefers to start from working code; someone who uses Claude Code and wants its chats outside the terminal; someone looking for a readable Rust + Direct2D desktop example.
+
+Not a fit: macOS or Linux, web-based interfaces (Electron, Tauri, CSS themes), or chats with agents other than Claude Code without writing code.
+
+Facts: one 1.3 MB executable; four direct dependencies; no telemetry; interface in English and Spanish; names in the source code are in Spanish, with a glossary in AGENTS.md; built with `cargo run --release` (Rust 1.88 or later). The executable is not signed.
+
+## Docs
+
+- [README](https://github.com/gabjesus15/Notch-Code/blob/main/README.md): what it does and how to start
+- [Make your own](https://github.com/gabjesus15/Notch-Code/blob/main/docs/make-your-own.md): turning it into a different notch, with prompts to copy
+- [AGENTS.md](https://github.com/gabjesus15/Notch-Code/blob/main/AGENTS.md): map of the code, rules, checks and glossary
+- [Architecture](https://github.com/gabjesus15/Notch-Code/blob/main/docs/architecture.md): threads, window, drawing, chats and second PC
+- [Configuration](https://github.com/gabjesus15/Notch-Code/blob/main/docs/configuration.md): every setting
+- [Second PC](https://github.com/gabjesus15/Notch-Code/blob/main/docs/remote.md): files, clipboard and screen over SSH
+- [Lights](https://github.com/gabjesus15/Notch-Code/blob/main/docs/lights.md): RGB on three specific devices, and why to be careful

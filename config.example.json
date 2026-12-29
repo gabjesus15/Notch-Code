@@ -1,0 +1,29 @@
+{
+  "language": "auto",
+  "hidden_tabs": ["tasks"],
+  "projects_folder": "C:\\Users\\me\\Projects",
+  "accounts": [
+    { "name": "Work", "folder": "C:\\Users\\me\\Projects\\acme", "profile": "C:\\Users\\me\\.claude-work" }
+  ],
+  "projects": [
+    {
+      "name": "My website",
+      "folder": "C:\\Users\\me\\Projects\\website",
+      "start": "npm run dev",
+      "open": "http://localhost:3000"
+    },
+    {
+      "name": "API server",
+      "ssh": "my-server",
+      "service": "api",
+      "open": "https://api.example.com"
+    }
+  ],
+  "remote": {
+    "ssh": "laptop",
+    "name": "Laptop",
+    "rdp": "MY-LAPTOP",
+    "inbox": "C:\\Users\\me\\From laptop"
+  },
+  "lights": []
+}

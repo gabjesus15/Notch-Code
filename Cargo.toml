@@ -1,0 +1,30 @@
+[package]
+name = "notch"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A small, native notch for Windows: music, volume mixer, Claude chats, tasks, projects and a second PC"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/gabjesus15/Notch-Code"
+keywords = ["notch", "windows", "dynamic-island", "claude", "direct2d"]
+default-run = "notch"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+windows-numerics = "0.3"
+windows-core = "0.62"
+windows = { version = "0.62", features = ["Foundation", "Foundation_Collections", "Media", "Media_Control", "Media_Editing", "Media_Core", "Media_MediaProperties", "Media_Transcoding", "Storage", "Graphics_Imaging", "Win32_System_Ole", "Win32_System_SystemServices", "Storage_Streams", "Win32_Devices_FunctionDiscovery", "Win32_Devices_HumanInterfaceDevice", "Win32_Devices_DeviceAndDriverInstallation", "Win32_Devices_Properties", "Win32_Graphics_Imaging", "Win32_Media_Audio", "Win32_Media_Audio_Endpoints", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Variant", "Win32_UI_Shell_PropertiesSystem", "Win32_System_DataExchange", "Win32_System_Memory", "Wdk_System_Threading", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Diagnostics_Debug", "Win32_Foundation", "Win32_Globalization", "Win32_Graphics_Direct2D", "Win32_Graphics_Direct2D_Common", "Win32_Graphics_DirectWrite", "Win32_Graphics_Dwm", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Dxgi", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Security_Authorization", "Win32_System_IO", "Win32_System_Pipes", "Win32_System_Power", "Win32_System_StationsAndDesktops", "Win32_System_Registry", "Win32_Graphics_Gdi", "Win32_Security", "Win32_System_LibraryLoader", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_UI_Accessibility", "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging"] }
+
+# Dibujar pide muchos datos (lugar, tamaño, color...): partirlos en estructuras no lo haría más claro
+[lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

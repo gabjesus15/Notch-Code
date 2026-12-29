@@ -1,0 +1,24 @@
+# Push a tag such as v0.1.0 and this builds the programs and publishes them in Releases.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable && rustup default stable
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory out | Out-Null
+          Copy-Item target/release/notch.exe, target/release/notch-remote.exe, scripts/install-remote.ps1 out
+          Get-ChildItem out | Get-FileHash -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content SHA256SUMS.txt
+          gh release create $env:GITHUB_REF_NAME (Get-ChildItem out).FullName SHA256SUMS.txt --generate-notes
