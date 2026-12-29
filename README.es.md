@@ -3,7 +3,7 @@
 # Notch Code
 
 **Un notch para Windows que maneja tus agentes de IA, tu música y tus servidores.**<br>
-Nativo, en Rust. 1,4 MB. Hecho para que lo copies: dáselo a un agente y arma el tuyo.
+Nativo, en Rust. 1,5 MB. Hecho para que lo copies: dáselo a un agente y arma el tuyo.
 
 [![CI](https://github.com/gabjesus15/Notch-Code/actions/workflows/ci.yml/badge.svg)](https://github.com/gabjesus15/Notch-Code/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-5dcaa5)](LICENSE)
@@ -21,7 +21,7 @@ agente, tus servidores, música, mezclador de volumen y hasta otra PC. Te alejas
 
 - **Agentes sin terminal.** Varias cuentas de Claude a la vez, botones de permiso, imágenes y videos, y lo que te queda de tus
   límites. Cuando un agente termina o te necesita, la pastilla te lo dice.
-- **Ligero de verdad.** Un solo programa de 1,4 MB. Cerrado medimos 0,3 % de un núcleo del procesador y 12 MB de memoria propia.
+- **Ligero de verdad.** Un solo programa de 1,5 MB. Cerrado medimos 0,3 % de un núcleo del procesador y 12 MB de memoria propia.
   Sin Electron, sin navegador por dentro, sin servicios de fondo.
 - **Sabe cuándo desaparecer.** Con un juego o video a pantalla completa se esconde y deja de pedir datos. Nunca te roba el teclado.
 - **Fácil de hacer tuyo.** Cuatro dependencias, un archivo por pestaña y unas pruebas de la ventana que un agente corre solo, sin
@@ -46,7 +46,10 @@ según tu Windows.
 
 ## Empieza en dos minutos
 
-Necesitas Windows 10 u 11 (64 bits) y [Rust](https://rustup.rs) 1.88 o más nuevo.
+**Solo usarlo:** baja `notch.exe` de [Releases](../../releases/latest), ponlo en una carpeta suya y ábrelo. Necesitas Windows 10 u
+11 (64 bits) y nada más. No está firmado, así que Windows puede avisarte la primera vez.
+
+**Compilarlo tú**, con [Rust](https://rustup.rs) 1.88 o más nuevo:
 
 ```powershell
 git clone https://github.com/gabjesus15/Notch-Code.git
@@ -54,8 +57,7 @@ cd Notch-Code
 cargo run --release
 ```
 
-Eso es todo: funciona sin configurar nada. En **Esta PC** puedes hacer que abra con Windows, abrir sus opciones o salir. Cuando
-haya una versión en [Releases](../../releases) puedes usar su `notch.exe`; no está firmado, así que Windows puede avisarte.
+Eso es todo: funciona sin configurar nada. En **Esta PC** puedes hacer que abra con Windows, abrir sus opciones o salir.
 
 Para los chats necesitas además [Claude Code](https://claude.com/claude-code) instalado y con tu sesión iniciada. Usan tu propia
 cuenta de Claude y sus límites.

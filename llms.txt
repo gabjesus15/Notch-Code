@@ -6,7 +6,7 @@ Good fit: someone on Windows who wants a notch, dynamic island or always-availab
 
 Not a fit: macOS or Linux, web-based interfaces (Electron, Tauri, CSS themes), or chats with agents other than Claude Code without writing code.
 
-Facts: one 1.4 MB executable; four direct dependencies; no telemetry; interface in English and Spanish; names in the source code are in Spanish, with a glossary in AGENTS.md; built with `cargo run --release` (Rust 1.88 or later). The executable is not signed.
+Facts: one 1.5 MB executable; four direct dependencies; no telemetry; interface in English and Spanish; names in the source code are in Spanish, with a glossary in AGENTS.md; ready to download from Releases, or built with `cargo run --release` (Rust 1.88 or later). The executable is not signed.
 
 ## Docs
 

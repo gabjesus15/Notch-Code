@@ -3,7 +3,7 @@
 # Notch Code
 
 **A notch for Windows that runs your AI agents, your music and your dev servers.**<br>
-Native Rust. 1.4 MB. Made to be forked: point an agent at it and build your own.
+Native Rust. 1.5 MB. Made to be forked: point an agent at it and build your own.
 
 [![CI](https://github.com/gabjesus15/Notch-Code/actions/workflows/ci.yml/badge.svg)](https://github.com/gabjesus15/Notch-Code/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-5dcaa5)](LICENSE)
@@ -21,7 +21,7 @@ your dev servers, music, a volume mixer and even a second PC. Move away and it's
 
 - **Agents without a terminal.** Several Claude accounts at once, permission buttons, images and videos, and what's left of your
   limits. When an agent finishes or needs you, the pill says so.
-- **Light for real.** One 1.4 MB program. Closed, we measured 0.3 % of one processor core and 12 MB of its own memory. No
+- **Light for real.** One 1.5 MB program. Closed, we measured 0.3 % of one processor core and 12 MB of its own memory. No
   Electron, no web view, no background service.
 - **It knows when to disappear.** Full-screen game or video: it hides and stops asking for data. It never steals your keyboard.
 - **Easy to make yours.** Four dependencies, one file per tab, and a window test suite an agent can run by itself without
@@ -46,7 +46,10 @@ following Windows.
 
 ## Start in two minutes
 
-You need Windows 10 or 11 (64-bit) and [Rust](https://rustup.rs) 1.88 or later.
+**Just use it:** download `notch.exe` from [Releases](../../releases/latest), put it in a folder of its own and open it. You need
+Windows 10 or 11 (64-bit) and nothing else. It isn't signed, so Windows may warn you the first time.
+
+**Build it yourself**, with [Rust](https://rustup.rs) 1.88 or later:
 
 ```powershell
 git clone https://github.com/gabjesus15/Notch-Code.git
@@ -54,8 +57,7 @@ cd Notch-Code
 cargo run --release
 ```
 
-That's it: it works with no configuration. In **This PC** you can make it start with Windows, open its settings or quit. When
-there is a build in [Releases](../../releases) you can use its `notch.exe` instead; it isn't signed, so Windows may warn you.
+That's it: it works with no configuration. In **This PC** you can make it start with Windows, open its settings or quit.
 
 For chats you also need [Claude Code](https://claude.com/claude-code) installed and signed in. They use your own Claude account
 and its limits.
