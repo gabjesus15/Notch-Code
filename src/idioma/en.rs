@@ -247,6 +247,14 @@ pub const TEXTOS: super::Tabla = &[
     ("La otra PC no contesta. Revisa que esté encendida y que se vea su carpeta compartida", "The other PC isn't responding. Check that it's on and its shared folder is reachable"),
     ("No puedo ver la pantalla ({})", "Can't see the screen ({})"),
     ("No cabe: a la otra PC le quedan {} GB", "It doesn't fit: the other PC has {} GB left"),
+    // Visor de fotos y videos
+    ("Abrir afuera", "Open outside"),
+    ("{} de {}", "{} of {}"),
+    ("No la pude mostrar", "Couldn't show it"),
+    ("Abriendo…", "Opening…"),
+    ("Ya no está donde la dejó el agente", "It's no longer where the agent left it"),
+    ("Windows no sabe mostrar este archivo", "Windows can't show this file"),
+    ("Rueda del mouse para acercar · Esc para volver al chat", "Mouse wheel to zoom · Esc to go back to the chat"),
     // Días y horas
     ("dom", "Sun"),
     ("lun", "Mon"),

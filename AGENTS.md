@@ -71,6 +71,7 @@ SSH are only written to `notch.log`. Guard new side effects with `config::PRUEBA
 | `src/config.rs` | `config.json` (what people choose) and `state.json` (what the notch remembers) |
 | `src/idioma/` | Translations |
 | `src/chat.rs`, `cuentas.rs`, `adjuntos.rs` | Claude Code processes, accounts, attachments |
+| `src/visor.rs` | The big view of a chat's pictures and videos: loading, playing, zoom and its controls |
 | `src/medios.rs`, `sonido.rs` | What's playing; mixer and outputs |
 | `src/pendientes.rs`, `proyectos.rs`, `pc.rs` | Tasks; projects; measurements |
 | `src/luces.rs` | Fixed colors for three specific devices |

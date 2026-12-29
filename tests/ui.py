@@ -33,7 +33,7 @@ C.windll.gdi32.SelectObject.argtypes = u.ReleaseDC.argtypes = [C.c_void_p, C.c_v
 u.PrintWindow.argtypes = [T.HWND, C.c_void_p, T.UINT]
 AQUI = Path(__file__).resolve().parent
 WM_PRUEBA, MOVER, BAJA, SUBE, SALIR, RUEDA = 0x8009, 0x200, 0x201, 0x202, 0x2A3, 0x20A
-ENTER, ESC, BORRAR, FIN = 13, 27, 8, 0x23
+ENTER, ESC, BORRAR, FIN, DERECHA = 13, 27, 8, 0x23, 0x27
 
 
 def monitores():
@@ -327,9 +327,34 @@ def chat(n):
     n.escribe("slow", ENTER)
     n.espera(lambda: n.zona("Parar"))
     n.escribe("", ESC)
-    time.sleep(0.5)
+    if not n.espera(lambda: (z := n.zonas()) and not z["abierto"] and z["texto"] == "Claude"):
+        print("      se ve:", {k: v for k, v in (n.zonas() or {}).items() if k != "zonas"})
     n.ver("Esc lo cierra y sigue trabajando", not n.zonas()["abierto"] and n.zonas()["texto"] == "Claude")
+    time.sleep(0.4)
     n.foto("pill_chat")
+
+
+def viewer(n):
+    """Las fotos y los videos del chat se ven en grande dentro del notch."""
+    raiz = Path(__file__).resolve().parent
+    n.abre({}, pestana="chat")
+    n.fija()
+    n.escribe(f"show {raiz.parent / 'docs' / 'img' / 'notch.png'} + {raiz / 'sample.mp4'}", ENTER)
+    n.espera(lambda: n.zona("sample.mp4"))
+    time.sleep(0.8)
+    ancho = n.lugar()[2] - n.lugar()[0]
+    n.clic("notch.png")
+    n.ver("la foto se abre en grande", n.espera(lambda: n.zona("Visor(Zoom)") and n.lugar()[2] - n.lugar()[0] > ancho + 100))
+    n.foto("viewer_image")
+    n.escribe("", DERECHA)
+    n.ver("con la flecha pasa al video", n.espera(lambda: n.zona("Visor(Pausa)") and n.zona("VisorBarra")))
+    time.sleep(0.8)
+    n.foto("viewer_video")
+    n.clic("Visor(Pausa)")
+    n.clic("AbrirAfuera")
+    n.ver("se puede abrir en otro programa", n.espera(lambda: "sample.mp4" in n.log("notch.log")))
+    n.escribe("", ESC)
+    n.ver("Esc vuelve al chat", n.espera(lambda: n.zona("sample.mp4") and not n.zona("Visor")) and n.zonas()["abierto"])
 
 
 def accounts(n):
@@ -454,7 +479,7 @@ def remote(n):
     n.ver("al cerrar el notch se apaga sola", n.espera(lambda: not vivos()))
 
 
-PRUEBAS = [basics, config, edges, chat, accounts, tasks, projects, remote]
+PRUEBAS = [basics, config, edges, chat, viewer, accounts, tasks, projects, remote]
 
 
 def main():

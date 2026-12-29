@@ -17,6 +17,7 @@ impl App {
                     q.leido = Some(Instant::now())
                 }
             }
+            Accion::VisorBarra => visor::ir(f),
             Accion::LuzTono => luces::pintar(luces::tono(f), suelta),
             Accion::LuzBrillo => luces::brillo(f, suelta),
             _ => {}
@@ -44,6 +45,25 @@ impl App {
             }
         }
     }
+    /// Junta las fotos y los videos del chat, para pasar de una a otra. Si es un adjunto sin mandar, solo esos.
+    fn abrir_visor(&mut self, a: &String) {
+        let chats = CHATS.lock().unwrap();
+        let chat = chats.iter().find(|c| c.id == self.ch.id);
+        let mut v: Vec<String> = chat.map_or(vec![], |c| c.mensajes.iter().flat_map(|m| m.archivos.clone()).collect());
+        drop(chats);
+        if !v.contains(a) {
+            v = self.ch.adj.clone()
+        }
+        v.retain(|x| adjuntos::tipo(x) != adjuntos::Tipo::Otro);
+        let i = v.iter().rposition(|x| x == a).unwrap_or(0);
+        visor::abrir(v, i, self.l.esc, self.l.max_h, avisar_vivo);
+    }
+    pub(super) fn cerrar_visor(&mut self) {
+        if visor::abierto() {
+            visor::cerrar();
+            self.l.sin_video()
+        }
+    }
     pub(super) fn girar(&mut self, pasos: f32) {
         let z = self.l.zonas.iter().find(|(r, _)| self.l.encima(r)).map(|z| z.1.clone());
         if self.abierto && self.tab == Tab::Remoto {
@@ -54,6 +74,11 @@ impl App {
         }
         if self.abierto && self.tab == Tab::Pendientes {
             self.pe.sube = (self.pe.sube - pasos * 60.).clamp(0., (self.l.chat.0 - self.l.chat.1).max(0.));
+            self.sucio = true;
+            return;
+        }
+        if self.abierto && self.tab == Tab::Chat && visor::abierto() {
+            visor::rueda(pasos);
             self.sucio = true;
             return;
         }
@@ -106,6 +131,7 @@ impl App {
             Accion::Pestana(t) => {
                 self.tab = *t;
                 self.malas.clear();
+                self.cerrar_visor();
                 guardar(|j| j["pestana"] = t.clave().into());
                 if *t == Tab::Chat {
                     if self.ch.id == 0 {
@@ -314,6 +340,19 @@ impl App {
                 return self.metas();
             }
             Accion::Pantalla => return self.metas(),
+            Accion::VerArchivo(a) if self.tab == Tab::Chat && adjuntos::tipo(a) != adjuntos::Tipo::Otro => {
+                self.abrir_visor(a);
+                return self.metas();
+            }
+            Accion::Visor(visor::Que::Cerrar) => {
+                self.cerrar_visor();
+                return self.metas();
+            }
+            Accion::Visor(q) => {
+                visor::hacer(*q);
+                return self.metas();
+            }
+            Accion::AbrirAfuera(_) => visor::pausar(),
             Accion::Parar => {
                 chat::parar(self.ch.id);
                 return self.metas();
@@ -354,7 +393,12 @@ impl App {
                 luces::apagar(*si);
                 return self.metas();
             }
-            Accion::Campo | Accion::Desliza(_) | Accion::Buscar(_) | Accion::LuzTono | Accion::LuzBrillo => {
+            Accion::Campo
+            | Accion::VisorBarra
+            | Accion::Desliza(_)
+            | Accion::Buscar(_)
+            | Accion::LuzTono
+            | Accion::LuzBrillo => {
                 return self.metas();
             }
             _ => {}

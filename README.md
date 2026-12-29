@@ -3,7 +3,7 @@
 # Notch Code
 
 **A notch for Windows that runs your AI agents, your music and your dev servers.**<br>
-Native Rust. 1.3 MB. Made to be forked: point an agent at it and build your own.
+Native Rust. 1.4 MB. Made to be forked: point an agent at it and build your own.
 
 [![CI](https://github.com/gabjesus15/Notch-Code/actions/workflows/ci.yml/badge.svg)](https://github.com/gabjesus15/Notch-Code/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-5dcaa5)](LICENSE)
@@ -21,7 +21,7 @@ your dev servers, music, a volume mixer and even a second PC. Move away and it's
 
 - **Agents without a terminal.** Several Claude accounts at once, permission buttons, images and videos, and what's left of your
   limits. When an agent finishes or needs you, the pill says so.
-- **Light for real.** One 1.3 MB program. Closed, we measured 0.3 % of one processor core and 12 MB of its own memory. No
+- **Light for real.** One 1.4 MB program. Closed, we measured 0.3 % of one processor core and 12 MB of its own memory. No
   Electron, no web view, no background service.
 - **It knows when to disappear.** Full-screen game or video: it hides and stops asking for data. It never steals your keyboard.
 - **Easy to make yours.** Four dependencies, one file per tab, and a window test suite an agent can run by itself without
@@ -33,7 +33,7 @@ your dev servers, music, a volume mixer and even a second PC. Move away and it's
 |---|---|---|
 | **Music** | Cover, progress, controls and volume of whatever is playing (Spotify, browser, any app) | always |
 | **Sound** | Master volume, microphone, every app, and the output device | always |
-| **Chat** | Chats with [Claude Code](https://claude.com/claude-code): several accounts at once, images and videos, permission buttons, model, effort and what is left of your limits | Claude Code is installed |
+| **Chat** | Chats with [Claude Code](https://claude.com/claude-code): several accounts at once, pictures and videos you can watch right there, permission buttons, model, effort and what is left of your limits | Claude Code is installed |
 | **Tasks** | Notes you can hand to an agent, which works in the project you pick | always |
 | **Projects** | Start, stop, open and read the log of dev servers here, or of services on a server over SSH | you list some |
 | **Second PC** | Send files, share the clipboard, see and control its screen, all over SSH | you set one up |

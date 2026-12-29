@@ -97,6 +97,7 @@ impl App {
         self.metas();
     }
     pub(super) fn agregar(&mut self, v: Vec<String>) {
+        self.cerrar_visor();
         for a in v {
             if adjuntos::existe(&a) && !self.ch.adj.contains(&a) && self.ch.adj.len() < 9 {
                 self.ch.adj.push(a)
@@ -119,6 +120,15 @@ impl App {
                 return;
             }
             return remoto::tecla(k.0, mods());
+        }
+        if self.tab == Tab::Chat && visor::abierto() {
+            match k {
+                VK_ESCAPE => self.cerrar_visor(),
+                VK_LEFT => visor::flecha(-1),
+                VK_RIGHT => visor::flecha(1),
+                _ => return,
+            }
+            return self.metas();
         }
         let (en_chat, l) = (self.tab == Tab::Chat && !self.ct.abierta, &raw const self.l);
         let l = unsafe { &*l }; // solo se lee, mientras `e` cambia el texto
@@ -207,6 +217,13 @@ impl App {
         };
         if self.tab == Tab::Remoto {
             return remoto::letras(&s);
+        }
+        if self.tab == Tab::Chat && visor::abierto() {
+            if s == " " {
+                visor::hacer(visor::Que::Pausa);
+                self.metas()
+            }
+            return;
         }
         if self.tab == Tab::Chat && !self.ct.abierta && self.ch.ed.t.is_empty() {
             chat::preparar(self.ch.id, false)

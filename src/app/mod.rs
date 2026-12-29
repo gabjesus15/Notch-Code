@@ -17,7 +17,7 @@ use crate::proyectos::{self, D, Datos};
 use crate::sonido::{self, Canal, Sonido};
 use crate::tiempo::{hoy, reloj};
 use crate::util::{self, log};
-use crate::{adjuntos, cuentas, editor, luces, pc, pendientes, remoto};
+use crate::{adjuntos, cuentas, editor, luces, pc, pendientes, remoto, visor};
 use lugar::*;
 use pastilla::*;
 use std::collections::{HashMap, HashSet};
@@ -279,6 +279,9 @@ impl App {
             remoto::apagar();
             self.l.sin_video()
         }
+        if !(self.abierto && !self.oculto && self.tab == Tab::Chat) {
+            self.cerrar_visor()
+        }
         let suena = self.suena().is_some();
         let trabaja = |c: &chat::Chat| c.estado != Estado::Libre;
         let (ms, mirar) = if self.oculto {
@@ -293,6 +296,7 @@ impl App {
                     }
                 }
                 Tab::Sonido => (40, 2),
+                Tab::Chat if visor::abierto() => (0, 0), // el video avisa solo, con cada cuadro
                 Tab::Chat => (
                     if CHATS.lock().unwrap().iter().any(|c| c.id == self.ch.id && trabaja(c)) {
                         90
@@ -500,7 +504,8 @@ impl App {
             return;
         }
         self.tomar();
-        if self.abierto && self.tab == Tab::Remoto && remoto::viva() && self.w.meta == MAX_W {
+        let en_visor = self.abierto && visor::abierto() && !visor::cambio();
+        if en_visor || self.abierto && self.tab == Tab::Remoto && remoto::viva() && self.w.meta == MAX_W {
             self.sucio = true
         } else if self.abierto || self.resumen() != self.res {
             self.metas()
@@ -527,7 +532,7 @@ impl App {
         }
         self.revisar_pantalla_completa();
         if !self.oculto
-            && (self.abierto && !matches!(self.tab, Tab::Sonido)
+            && (self.abierto && !matches!(self.tab, Tab::Sonido) && !visor::abierto()
                 || n != self.novedades.len()
                 || self.resumen() != self.res)
         {
@@ -578,6 +583,7 @@ impl App {
     }
 
     fn ver_chat(&mut self, id: u64) {
+        self.cerrar_visor();
         if self.ch.id != id {
             let e = (std::mem::take(&mut self.ch.ed), std::mem::take(&mut self.ch.adj));
             self.borradores.insert(self.ch.id, e);

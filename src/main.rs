@@ -24,6 +24,7 @@ mod remoto;
 mod sonido;
 mod tiempo;
 mod util;
+mod visor;
 
 fn main() -> windows::core::Result<()> {
     app::correr()

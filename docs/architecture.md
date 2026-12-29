@@ -30,8 +30,10 @@ to stop asking for data.
 
 **Chats.** Each chat is a `claude` process speaking JSON lines (`stream-json`) over its input and output. Settings such as the
 model, and questions such as what is left of your limits, use control requests, which don't spend tokens. Permission requests
-become buttons. To show a file, Claude writes `SHOW_IMAGE: <path>`; only paths on local disks are accepted, and programs are never
-run, just shown in their folder. An account is a different `CLAUDE_CONFIG_DIR`.
+become buttons. To show a file, Claude writes `SHOW_IMAGE: <path>`; only paths on local disks are accepted, and programs are
+never run, just shown in their folder. Pictures and videos open inside the notch (`visor.rs`): one thread per item loads it, or
+plays it with Windows' `MediaPlayer` and copies each frame to memory. Everything is released when it closes. An account is a
+different `CLAUDE_CONFIG_DIR`.
 
 **Projects.** On this PC, commands run in a hidden CMD and the notch keeps the process so it can close it with its children. On
 other machines it uses Windows' `ssh` with `BatchMode`, so it never waits for a password. All are checked at once every 30

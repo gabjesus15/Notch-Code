@@ -3,7 +3,7 @@
 # Notch Code
 
 **Un notch para Windows que maneja tus agentes de IA, tu música y tus servidores.**<br>
-Nativo, en Rust. 1,3 MB. Hecho para que lo copies: dáselo a un agente y arma el tuyo.
+Nativo, en Rust. 1,4 MB. Hecho para que lo copies: dáselo a un agente y arma el tuyo.
 
 [![CI](https://github.com/gabjesus15/Notch-Code/actions/workflows/ci.yml/badge.svg)](https://github.com/gabjesus15/Notch-Code/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-5dcaa5)](LICENSE)
@@ -21,7 +21,7 @@ agente, tus servidores, música, mezclador de volumen y hasta otra PC. Te alejas
 
 - **Agentes sin terminal.** Varias cuentas de Claude a la vez, botones de permiso, imágenes y videos, y lo que te queda de tus
   límites. Cuando un agente termina o te necesita, la pastilla te lo dice.
-- **Ligero de verdad.** Un solo programa de 1,3 MB. Cerrado medimos 0,3 % de un núcleo del procesador y 12 MB de memoria propia.
+- **Ligero de verdad.** Un solo programa de 1,4 MB. Cerrado medimos 0,3 % de un núcleo del procesador y 12 MB de memoria propia.
   Sin Electron, sin navegador por dentro, sin servicios de fondo.
 - **Sabe cuándo desaparecer.** Con un juego o video a pantalla completa se esconde y deja de pedir datos. Nunca te roba el teclado.
 - **Fácil de hacer tuyo.** Cuatro dependencias, un archivo por pestaña y unas pruebas de la ventana que un agente corre solo, sin
@@ -33,7 +33,7 @@ agente, tus servidores, música, mezclador de volumen y hasta otra PC. Te alejas
 |---|---|---|
 | **Música** | Portada, avance, controles y volumen de lo que suene (Spotify, el navegador, cualquier programa) | siempre |
 | **Sonido** | Volumen general, micrófono, cada programa y por dónde suena | siempre |
-| **Chat** | Chats con [Claude Code](https://claude.com/claude-code): varias cuentas a la vez, imágenes y videos, botones de permiso, modelo, esfuerzo y lo que te queda de tus límites | tienes Claude Code |
+| **Chat** | Chats con [Claude Code](https://claude.com/claude-code): varias cuentas a la vez, fotos y videos que se ven ahí mismo, botones de permiso, modelo, esfuerzo y lo que te queda de tus límites | tienes Claude Code |
 | **Pendientes** | Notas que le puedes dar a un agente, que trabaja en el proyecto que elijas | siempre |
 | **Proyectos** | Subir, bajar, abrir y ver el registro de tus servidores, aquí o en otro equipo por SSH | pones alguno |
 | **Otra PC** | Mandar archivos, compartir el portapapeles, ver y manejar su pantalla, todo por SSH | la configuras |

@@ -47,7 +47,7 @@ pub(super) fn pantalla_completa(yo: HWND, mio: &RECT) -> (bool, bool, bool) {
         for h in v {
             if *SOLO && {
                 let mut t = [0u16; 16];
-                let n = GetWindowTextW(h, &mut t) as usize;
+                let n = InternalGetWindowText(h, &mut t) as usize;
                 String::from_utf16_lossy(&t[..n]) != "notch-tapa"
             } {
                 continue;

@@ -133,10 +133,14 @@ unsafe fn guardar(
         e.Commit()
     }
 }
-/// Cualquier foto a JPEG, derecha (las del telefono vienen acostadas) y con su lado mayor de `max` como mucho.
-pub fn a_jpeg(b: &[u8], max: u32) -> Result<Vec<u8>> {
+/// Una foto derecha (las del telefono vienen acostadas) y con su lado mayor de `max` como mucho.
+unsafe fn derecha(
+    f: &IWICImagingFactory,
+    b: &[u8],
+    max: u32,
+    formato: &windows::core::GUID,
+) -> Result<IWICBitmapSource> {
     unsafe {
-        let f = fabrica()?;
         let s = SHCreateMemStream(Some(b)).ok_or(windows::Win32::Foundation::E_OUTOFMEMORY)?;
         let m = f.CreateDecoderFromStream(&s, std::ptr::null(), WICDecodeMetadataCacheOnDemand)?.GetFrame(0)?;
         let gira = (|| -> Result<u16> {
@@ -156,19 +160,35 @@ pub fn a_jpeg(b: &[u8], max: u32) -> Result<Vec<u8>> {
             WICBitmapInterpolationModeFant,
         )?;
         let c = f.CreateFormatConverter()?;
-        c.Initialize(&e, &GUID_WICPixelFormat24bppBGR, WICBitmapDitherTypeNone, None, 0., WICBitmapPaletteTypeCustom)?;
-        let mut r: IWICBitmapSource = c.cast()?;
+        c.Initialize(&e, formato, WICBitmapDitherTypeNone, None, 0., WICBitmapPaletteTypeCustom)?;
         let g = match gira {
             3 => WICBitmapTransformRotate180,
             6 => WICBitmapTransformRotate90,
             8 => WICBitmapTransformRotate270,
-            _ => WICBitmapTransformRotate0,
+            _ => return c.cast(),
         };
-        if g != WICBitmapTransformRotate0 {
-            let q = f.CreateBitmapFlipRotator()?;
-            q.Initialize(&f.CreateBitmapFromSource(&r, WICBitmapCacheOnLoad)?, g)?;
-            r = q.cast()?;
-        }
+        let q = f.CreateBitmapFlipRotator()?;
+        q.Initialize(&f.CreateBitmapFromSource(&c, WICBitmapCacheOnLoad)?, g)?;
+        q.cast()
+    }
+}
+/// Una foto lista para dibujar, sin recortarla.
+#[allow(dead_code)] // el programa de la otra PC no la usa
+pub fn entera(b: &[u8], max: u32) -> Result<Imagen> {
+    unsafe {
+        let r = derecha(&fabrica()?, b, max, &GUID_WICPixelFormat32bppPBGRA)?;
+        let (mut w, mut h) = (0, 0);
+        r.GetSize(&mut w, &mut h)?;
+        let mut px = vec![0; (w * h * 4) as usize];
+        r.CopyPixels(std::ptr::null(), w * 4, &mut px)?;
+        Ok(Imagen { lado: w, alto: h, px })
+    }
+}
+/// Cualquier foto a JPEG, para mandarsela a Claude.
+pub fn a_jpeg(b: &[u8], max: u32) -> Result<Vec<u8>> {
+    unsafe {
+        let f = fabrica()?;
+        let r = derecha(&f, b, max, &GUID_WICPixelFormat24bppBGR)?;
         let o = SHCreateMemStream(None).ok_or(windows::Win32::Foundation::E_OUTOFMEMORY)?;
         guardar(&f, &r, &o, &GUID_ContainerFormatJpeg)?;
         let mut n = 0;

@@ -24,6 +24,7 @@ use crate::proyectos::Datos;
 use crate::remoto::{self, Paso, Ver};
 use crate::sonido::{Canal, Sonido};
 use crate::tiempo::dur;
+use crate::visor;
 use std::sync::atomic::Ordering::Relaxed;
 use std::time::Instant;
 pub use tab_charla::niveles;
@@ -146,7 +147,7 @@ pub fn ancho(t: Tab) -> f32 {
     if adjuntos::ARRASTRAN.load(Relaxed) {
         480.
     } else if t == Tab::Chat {
-        580.
+        visor::ancho().unwrap_or(580.)
     } else if t == Tab::Remoto && remoto::prendida() {
         MAX_W
     } else {
@@ -214,6 +215,10 @@ pub fn panel(l: &mut Lienzo, v: &Vista, x: f32, x2: f32, y0: f32) -> f32 {
     match v.tab {
         Tab::Musica => musica(l, v, x, x2, y),
         Tab::Sonido => sonido(l, v, x, x2, y),
+        Tab::Chat if visor::abierto() => {
+            let barra = v.desl.as_ref().filter(|d| d.0 == Accion::VisorBarra).map(|d| d.1);
+            visor::panel(l, barra, x, x2, y)
+        }
         Tab::Chat => charla(l, v, x, x2, y),
         Tab::Pendientes => pendientes(l, v, x, x2, y),
         Tab::Remoto => otra_pc(l, v, x, x2, y),

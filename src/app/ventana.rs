@@ -140,7 +140,14 @@ pub(super) extern "system" fn proc(h: HWND, m: u32, wp: WPARAM, lp: LPARAM) -> L
                 a.l.raton = Some(p);
                 let z = a.l.zonas.iter().find(|(r, _)| a.l.encima(r)).cloned();
                 match z {
-                    Some((r, b @ (Accion::Desliza(_) | Accion::Buscar(_) | Accion::LuzTono | Accion::LuzBrillo))) => {
+                    Some((
+                        r,
+                        b @ (Accion::Desliza(_)
+                        | Accion::Buscar(_)
+                        | Accion::VisorBarra
+                        | Accion::LuzTono
+                        | Accion::LuzBrillo),
+                    )) => {
                         a.riel = (r[0], r[2]);
                         a.desliza = Some((b, 0.));
                         a.poner_barra(p.0, false);

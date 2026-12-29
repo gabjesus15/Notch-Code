@@ -1,6 +1,6 @@
 """Un Claude Code de mentira: habla el mismo idioma (JSON por líneas) sin gastar nada ni usar ninguna cuenta.
 
-Lo que contesta depende del mensaje: "permission" pide permiso, "question" pregunta, "slow" tarda, "show <ruta>" muestra un
+Lo que contesta depende del mensaje: "permission" pide permiso, "question" pregunta, "slow" tarda, "show <ruta> + <ruta>" muestra un
 archivo, y cualquier otra cosa recibe una respuesta con formato. Todo lo que recibe queda en `claude.log`.
 """
 import json
@@ -100,7 +100,7 @@ def mensaje(d):
     if "slow" in t:
         return habla("On it…")
     if t.startswith("show "):
-        habla(f"Here it is:\nSHOW_IMAGE: {t[5:]}")
+        habla("Here it is:\n" + "\n".join(f"SHOW_IMAGE: {x}" for x in t[5:].split(" + ")))
         return termina()
     usa("Read", {"file_path": "src/form.ts"})
     habla(

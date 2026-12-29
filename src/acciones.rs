@@ -37,6 +37,9 @@ pub enum Accion {
     Adjuntar,
     QuitarAdjunto(usize),
     VerArchivo(String),
+    AbrirAfuera(String),
+    Visor(crate::visor::Que),
+    VisorBarra,
     Terminal(String),
     // Cuentas
     Cuentas,
@@ -94,7 +97,7 @@ pub fn hacer(a: Accion) -> Result<String, String> {
     };
     match a {
         Accion::Abrir(x) => callado(abrir(&x)),
-        Accion::VerArchivo(x) => callado(adjuntos::ver(&x)),
+        Accion::VerArchivo(x) | Accion::AbrirAfuera(x) => callado(adjuntos::ver(&x)),
         Accion::Terminal(n) => callado(terminal(&n)),
         Accion::Subir(n) => proyectos::subir(&proyecto(&n)?),
         Accion::Bajar(n) => proyectos::bajar(&proyecto(&n)?),
